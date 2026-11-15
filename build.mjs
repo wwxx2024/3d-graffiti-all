@@ -1,0 +1,172 @@
+// 静态站构建：node build.mjs  →  输出到 dist/
+// 只依赖 Node 标准库，Cloudflare Pages 上不用装依赖。
+import { readFile, writeFile, mkdir, copyFile, rm } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import { pages, notFound } from './content.mjs';
+
+const root = path.dirname(fileURLToPath(import.meta.url));
+const dist = path.join(root, 'dist');
+const config = JSON.parse(await readFile(path.join(root, 'site.config.json'), 'utf8'));
+
+const tokens = {
+  '{{BRAND}}': config.brand,
+  '{{BRAND_ZH}}': config.brandZh,
+  '{{LEGAL_NAME_EN}}': config.legalNameEn,
+  '{{LEGAL_NAME_ZH}}': config.legalNameZh,
+  '{{ENTITY_NOTE_EN}}': config.entityNoteEn,
+  '{{ENTITY_NOTE_ZH}}': config.entityNoteZh,
+  '{{ORIGIN}}': config.origin,
+  '{{CONTACT_EMAIL}}': config.contactEmail,
+  '{{EFFECTIVE_DATE}}': config.effectiveDate,
+  '{{UPDATED_DATE}}': config.lastUpdated,
+};
+
+const fill = (s) => Object.entries(tokens).reduce((out, [k, v]) => out.split(k).join(v), s);
+
+const ui = {
+  en: {
+    brandLink: `/${''}`,
+    home: '/',
+    langLabel: '中文',
+    draft:
+      'Draft — placeholder text for development builds. The final legal text will replace this before release.',
+    footerNote: 'This page is provided for App Store listing and in-app links.',
+    navLabel: 'Primary',
+  },
+  zh: {
+    home: '/zh/',
+    langLabel: 'EN',
+    draft: '占位版本 — 供开发期与审核使用，正式法务文本将在上线前替换。',
+    footerNote: '本页用于 App Store 上架信息与应用内链接。',
+    navLabel: '主导航',
+  },
+};
+
+const navItems = (lang) => pages.filter((p) => p.lang === lang).map((p) => ({ ...p }));
+
+function layout({ lang, title, description, path: pagePath, alt, body }) {
+  const t = ui[lang];
+  const nav = navItems(lang)
+    .map(
+      (p) =>
+        `<a href="${p.path}"${p.path === pagePath ? ' aria-current="page"' : ''}>${p.nav}</a>`
+    )
+    .join('\n        ');
+  const canonical = config.origin.replace(/\/$/, '') + pagePath;
+  const draft = config.draft ? `<div class="draft" role="note">${t.draft}</div>` : '';
+
+  return `<!doctype html>
+<html lang="${lang === 'zh' ? 'zh-Hans' : 'en'}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${fill(title)}</title>
+<meta name="description" content="${fill(description)}">
+<link rel="canonical" href="${canonical}">
+<link rel="alternate" hreflang="${lang === 'zh' ? 'en' : 'zh-Hans'}" href="${config.origin.replace(/\/$/, '') + (alt || '/')}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${fill(title)}">
+<meta property="og:description" content="${fill(description)}">
+<meta property="og:url" content="${canonical}">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="${t.home}">${config.brand}</a>
+    <nav aria-label="${t.navLabel}">
+        ${nav}
+        <a class="lang" href="${alt || '/'}" hreflang="${lang === 'zh' ? 'en' : 'zh-Hans'}">${t.langLabel}</a>
+    </nav>
+  </div>
+  ${draft}
+</header>
+<main id="main" class="wrap">
+${fill(body)}
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="legal">© ${new Date().getFullYear()} ${config.legalNameEn} · ${config.legalNameZh}</p>
+    <p class="fine">${t.footerNote} · <a href="mailto:${config.contactEmail}">${config.contactEmail}</a></p>
+  </div>
+</footer>
+</body>
+</html>
+`;
+}
+
+// 清空 dist
+await rm(dist, { recursive: true, force: true });
+await mkdir(path.join(dist, 'assets'), { recursive: true });
+
+for (const page of pages) {
+  const dir = page.path.endsWith('/') ? path.join(dist, page.path) : path.join(dist, path.dirname(page.path));
+  await mkdir(dir, { recursive: true });
+  const html = layout({ ...page, title: page.title, description: page.description });
+  const file = page.path.endsWith('/')
+    ? path.join(dist, page.path, 'index.html')
+    : path.join(dist, page.path);
+  await writeFile(file, html, 'utf8');
+}
+
+// Cloudflare Pages 只认根目录一个 404.html，因此做成中英双语
+await writeFile(
+  path.join(dist, '404.html'),
+  layout({
+    lang: 'en',
+    title: notFound.en.title,
+    description: notFound.en.title,
+    path: '/404',
+    alt: '/zh/',
+    body: `${notFound.en.body}\n<hr class="rule">\n${notFound.zh.body}`,
+  }),
+  'utf8'
+);
+
+await copyFile(path.join(root, 'assets', 'style.css'), path.join(dist, 'assets', 'style.css'));
+await copyFile(path.join(root, 'assets', 'favicon.svg'), path.join(dist, 'assets', 'favicon.svg'));
+
+const paths = pages.map((p) => p.path);
+await writeFile(
+  path.join(dist, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${paths
+  .map(
+    (p) =>
+      `  <url><loc>${config.origin.replace(/\/$/, '') + p}</loc><lastmod>${config.lastUpdated}</lastmod></url>`
+  )
+  .join('\n')}
+</urlset>
+`,
+  'utf8'
+);
+
+await writeFile(
+  path.join(dist, 'robots.txt'),
+  `User-agent: *\nAllow: /\n\nSitemap: ${config.origin.replace(/\/$/, '')}/sitemap.xml\n`,
+  'utf8'
+);
+
+await writeFile(
+  path.join(dist, '_headers'),
+  `/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+`,
+  'utf8'
+);
+
+console.log(`built ${pages.length + 1} pages → dist/`);
+
+const todos = pages.reduce((n, p) => n + (p.body.match(/class="todo"/g) || []).length, 0);
+if (todos) console.log(`⚠ 还有 ${todos} 处「待补」在上线前需要替换（grep 'class="todo"' content.mjs）`);
