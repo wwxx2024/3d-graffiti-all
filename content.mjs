@@ -137,21 +137,15 @@ export const pages = [
     description: 'Get help with {{BRAND}}.',
     body: `
 <h1>Support</h1>
-<p class="lead">Something not working, or a purchase that did not unlock? Write to us and we will get back to you, usually within two business days.</p>
+<p class="lead">Something not working, or a question about the app? Write to us and we will get back to you, usually within two business days.</p>
 
 <p class="contact-block"><a href="mailto:{{CONTACT_EMAIL}}?subject={{BRAND}}%20support">{{CONTACT_EMAIL}}</a></p>
-<p class="meta">Please include your iPad model, iOS version, and the app version if you can.</p>
+<p class="meta">If you can, include your device model, iOS version, and the app version.</p>
 
 <h2>Common questions</h2>
 
-<h3>How do I cancel a subscription?</h3>
-<p>Open Settings on your iPad → your Apple ID → Subscriptions → {{BRAND}} → Cancel. You keep access until the end of the period you already paid for. Deleting the app does not cancel a subscription.</p>
-
-<h3>I reinstalled the app and my purchase is gone</h3>
-<p>Open the subscription or store screen in the app and tap Restore Purchases. Purchases are tied to your Apple ID, so make sure you are signed in with the same one.</p>
-
 <h3>Where are my paintings stored?</h3>
-<p>On your iPad. Deleting the app deletes them, so export anything you want to keep first. <span class="todo">To be completed: update once export and backup ship.</span></p>
+<p>On your device. Removing the app removes them too, so please keep that in mind before uninstalling.</p>
 
 <h3>How do I request deletion of my data?</h3>
 <p>Write to <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a> with the subject "Data request". Since artwork stays on your device, removing the app removes it too.</p>
@@ -295,21 +289,15 @@ export const pages = [
     description: '获取 {{BRAND_ZH}} 的帮助。',
     body: `
 <h1>支持与联系</h1>
-<p class="lead">遇到问题，或购买后没有解锁？写信给我们，通常两个工作日内回复。</p>
+<p class="lead">遇到问题，或想反馈建议？写信给我们，通常两个工作日内回复。</p>
 
 <p class="contact-block"><a href="mailto:{{CONTACT_EMAIL}}?subject={{BRAND_ZH}}%20%E6%94%AF%E6%8C%81">{{CONTACT_EMAIL}}</a></p>
-<p class="meta">如果能附上 iPad 型号、iOS 版本和应用版本号，会更快定位。</p>
+<p class="meta">如果能附上设备型号、系统版本和应用版本号，会更快定位。</p>
 
 <h2>常见问题</h2>
 
-<h3>怎么取消订阅？</h3>
-<p>打开 iPad 的「设置」→ 你的 Apple ID →「订阅」→ {{BRAND_ZH}} →「取消订阅」。已付费用的剩余期限仍可使用。仅删除应用不会取消订阅。</p>
-
-<h3>重装后购买不见了</h3>
-<p>在应用的订阅或商店页面点「恢复购买」。内购绑定 Apple ID，请确认登录的是同一个账号。</p>
-
 <h3>我的作品存在哪里？</h3>
-<p>存在这台 iPad 上。删除应用会一并删除，请先导出需要保留的作品。<span class="todo">待补：导出与备份能力上线后更新此条</span></p>
+<p>存在你的设备上。删除应用会一并删除，卸载前请留意。</p>
 
 <h3>如何申请删除我的数据？</h3>
 <p>写信至 <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>，标题注明「数据请求」。由于作品保存在本地，卸载应用即已删除。</p>

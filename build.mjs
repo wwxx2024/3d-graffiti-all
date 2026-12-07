@@ -43,10 +43,10 @@ const ui = {
   },
 };
 
-// 首版只发布中英两套法律页面，主页/support 暂不部署（legalOnly=true 时）
+// 首版只发布中英法律页面 + 支持页（ASC 技术支持网址必须是可访问的网页），主页不部署（legalOnly=true 时）
 const legalOnly = config.legalOnly === true;
 const builtPages = legalOnly
-  ? pages.filter((p) => p.id === 'privacy' || p.id === 'terms')
+  ? pages.filter((p) => p.id === 'privacy' || p.id === 'terms' || p.id === 'support')
   : pages;
 
 const navItems = (lang) => builtPages.filter((p) => p.lang === lang).map((p) => ({ ...p }));
