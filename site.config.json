@@ -1,16 +1,17 @@
 {
   "_comment": "改这里就够了：品牌名、主体名、域名、邮箱、日期。改完跑 node build.mjs。",
-  "brand": "3D Graffiti",
-  "brandZh": "3D 涂鸦",
+  "brand": "ColorRabbit",
+  "brandZh": "涂色兔",
   "legalNameEn": "Feiqiu & Panghu Studio",
   "legalNameZh": "肥球&胖虎工作室",
   "entityNoteEn": "independent developer",
   "entityNoteZh": "个人开发者",
   "origin": "https://3dgraffiti-all.all-appp.com",
-  "contactEmail": "all-appp_games@hotmail.com",
+  "contactEmail": "support@all-appp.com",
   "effectiveDate": "2026-11-15",
   "lastUpdated": "2026-11-15",
-  "draft": true,
+  "draft": false,
+  "legalOnly": true,
   "defaultLang": "en",
   "appStoreUrl": ""
 }

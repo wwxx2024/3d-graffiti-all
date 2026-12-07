@@ -43,7 +43,13 @@ const ui = {
   },
 };
 
-const navItems = (lang) => pages.filter((p) => p.lang === lang).map((p) => ({ ...p }));
+// 首版只发布中英两套法律页面，主页/support 暂不部署（legalOnly=true 时）
+const legalOnly = config.legalOnly === true;
+const builtPages = legalOnly
+  ? pages.filter((p) => p.id === 'privacy' || p.id === 'terms')
+  : pages;
+
+const navItems = (lang) => builtPages.filter((p) => p.lang === lang).map((p) => ({ ...p }));
 
 function layout({ lang, title, description, path: pagePath, alt, body }) {
   const t = ui[lang];
@@ -77,7 +83,7 @@ function layout({ lang, title, description, path: pagePath, alt, body }) {
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="${t.home}">${config.brand}</a>
+    ${legalOnly ? `<span class="brand">${config.brand}</span>` : `<a class="brand" href="${t.home}">${config.brand}</a>`}
     <nav aria-label="${t.navLabel}">
         ${nav}
         <a class="lang" href="${alt || '/'}" hreflang="${lang === 'zh' ? 'en' : 'zh-Hans'}">${t.langLabel}</a>
@@ -103,7 +109,7 @@ ${fill(body)}
 await rm(dist, { recursive: true, force: true });
 await mkdir(path.join(dist, 'assets'), { recursive: true });
 
-for (const page of pages) {
+for (const page of builtPages) {
   const dir = page.path.endsWith('/') ? path.join(dist, page.path) : path.join(dist, path.dirname(page.path));
   await mkdir(dir, { recursive: true });
   const html = layout({ ...page, title: page.title, description: page.description });
@@ -121,8 +127,10 @@ await writeFile(
     title: notFound.en.title,
     description: notFound.en.title,
     path: '/404',
-    alt: '/zh/',
-    body: `${notFound.en.body}\n<hr class="rule">\n${notFound.zh.body}`,
+    alt: legalOnly ? '/zh/privacy/' : '/zh/',
+    body: legalOnly
+      ? '<h1>Page not found</h1><p class="lead">That page does not exist.</p><hr class="rule"><h1>页面不存在</h1><p class="lead">这个地址没有内容。</p>'
+      : `${notFound.en.body}\n<hr class="rule">\n${notFound.zh.body}`,
   }),
   'utf8'
 );
@@ -130,7 +138,7 @@ await writeFile(
 await copyFile(path.join(root, 'assets', 'style.css'), path.join(dist, 'assets', 'style.css'));
 await copyFile(path.join(root, 'assets', 'favicon.svg'), path.join(dist, 'assets', 'favicon.svg'));
 
-const paths = pages.map((p) => p.path);
+const paths = builtPages.map((p) => p.path);
 await writeFile(
   path.join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>
@@ -166,7 +174,7 @@ await writeFile(
   'utf8'
 );
 
-console.log(`built ${pages.length + 1} pages → dist/`);
+console.log(`built ${builtPages.length + 1} pages → dist/`);
 
-const todos = pages.reduce((n, p) => n + (p.body.match(/class="todo"/g) || []).length, 0);
+const todos = builtPages.reduce((n, p) => n + (p.body.match(/class="todo"/g) || []).length, 0);
 if (todos) console.log(`⚠ 还有 ${todos} 处「待补」在上线前需要替换（grep 'class="todo"' content.mjs）`);

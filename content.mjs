@@ -56,19 +56,19 @@ export const pages = [
 <p class="lead">{{BRAND}} is built to work on your device. This page explains what information the app handles, what it does not, and the choices you have.</p>
 
 <h2>1. Information stored on your device</h2>
-<p>Your artwork, paint sessions, imported models and app settings are stored locally on your iPad. We do not require an account to use {{BRAND}}.</p>
+<p>Your artwork, paint sessions, imported models and app settings are stored locally on your device. We do not require an account to use {{BRAND}}.</p>
 
 <h2>2. Information we do not collect</h2>
-<p>We do not ask for your name, email address, phone number, contacts, photos or precise location in order to use the app. <span class="todo">To be completed: any account, cloud sync or crash-reporting feature added later must be listed here.</span></p>
+<p>We do not ask for your name, email address, phone number, contacts, photos or precise location in order to use the app. The current version has no account system, cloud sync or crash reporting.</p>
 
 <h2>3. Purchases</h2>
-<p>Subscriptions and one-time purchases are processed by Apple. We receive sales and settlement reports that do not include your payment details. Apple's handling of your purchase data is described in Apple's privacy policy.</p>
+<p>The current version is free to use and contains no subscriptions or in-app purchases. If paid features are introduced in a future version, this section will be updated before they become available.</p>
 
 <h2>4. Advertising</h2>
-<p>Optional rewarded ads are served by third-party advertising partners. <span class="todo">To be completed: ad network names and SDK list.</span> These partners may receive device identifiers, IP address, coarse region and ad interaction events in order to deliver and measure an ad. On iOS, we ask for your permission through App Tracking Transparency before any cross-app tracking takes place; if you decline, ads are served without that identifier.</p>
+<p>The current version contains no advertising. We do not include advertising SDKs and we do not use device identifiers for cross-app tracking.</p>
 
 <h2>5. Children's privacy</h2>
-<p>{{BRAND}} is not directed at children. We do not knowingly collect personal information from children under 13 (under 16 where local law requires). Where our service may be reached by younger users, we apply high-privacy defaults and do not serve personalised advertising. <span class="todo">To be completed: UK Children's Code assessment.</span></p>
+<p>{{BRAND}} is not directed at children. We do not knowingly collect personal information from children under 13 (under 16 where local law requires).</p>
 
 <h2>6. Your rights</h2>
 <p>Depending on where you live, you may have the right to access, correct, delete, restrict or port your personal information, and to object to certain processing (GDPR, UK GDPR, PIPL, CCPA/CPRA and similar laws). Because your artwork stays on your device, deleting the app removes it. For any other request, write to <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>.</p>
@@ -102,23 +102,17 @@ export const pages = [
 <h2>2. Your creations</h2>
 <p>You keep all rights to the artwork you make with {{BRAND}}. We do not claim ownership of your paintings and we do not use them for our own purposes. You are responsible for making sure your work does not infringe anyone else's rights.</p>
 
-<h2>3. Subscriptions and purchases</h2>
-<ul>
-  <li>Auto-renewable subscriptions are charged to your Apple ID at confirmation of purchase, and renew automatically unless cancelled at least 24 hours before the end of the current period.</li>
-  <li>The subscription title, length and price are shown in the app before you buy. Prices include applicable tax as calculated by Apple.</li>
-  <li>You can manage or cancel a subscription in your App Store account settings. Cancelling stops future renewals; the current period is not refunded.</li>
-  <li>Payments, refunds and billing disputes are handled by Apple under the App Store Terms of Service. We cannot issue refunds directly.</li>
-  <li>One-time purchases are tied to your Apple ID and can be restored in the app.</li>
-</ul>
+<h2>3. Purchases</h2>
+<p>The current version is free to use and contains no subscriptions or in-app purchases. If paid features are introduced in a future version, their terms will be presented before purchase.</p>
 
 <h2>4. Advertising</h2>
-<p>Some content can be unlocked by watching a rewarded ad. Ads are optional; the app remains usable without them, subject to the limits of the free tier.</p>
+<p>The current version contains no advertising.</p>
 
 <h2>5. Acceptable use</h2>
 <p>Do not use {{BRAND}} to create, store or share content that is unlawful, infringing, hateful or sexually exploitative of minors, and do not attempt to interfere with the app's operation or security.</p>
 
 <h2>6. Intellectual property</h2>
-<p>{{BRAND}}, its built-in models, official coatings, interface and trademarks belong to us or our licensors. Third-party components are used under their respective licences. <span class="todo">To be completed: third-party licence list published at /licenses/.</span></p>
+<p>{{BRAND}}, its built-in models, official coatings, interface and trademarks belong to us or our licensors. Third-party components are used under their respective licences.</p>
 
 <h2>7. Availability and changes</h2>
 <p>We may add, change or remove features, and may update these terms. If a change materially affects your rights, we will give notice in the app or on this site. Continued use after a change means you accept it.</p>
@@ -127,7 +121,7 @@ export const pages = [
 <p>The app is provided "as is". To the extent permitted by law, we are not liable for indirect or consequential loss, or for loss of artwork caused by device failure, deletion or operating-system changes. Nothing in these terms limits rights you have under mandatory consumer law.</p>
 
 <h2>9. Governing law</h2>
-<p>These terms are governed by the laws of the People's Republic of China, and disputes are subject to the courts at our place of business. <span class="todo">To be completed: mandatory consumer-protection rules in launch regions to be confirmed by counsel.</span></p>
+<p>These terms are governed by the laws of the People's Republic of China, and disputes are subject to the courts at our place of business. Nothing in these terms limits any mandatory consumer rights you have under applicable law.</p>
 
 <h2>10. Contact</h2>
 <p>{{LEGAL_NAME_EN}} · {{LEGAL_NAME_ZH}}<br><span class="meta">{{ENTITY_NOTE_EN}}</span><br><a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></p>
@@ -175,7 +169,7 @@ export const pages = [
     alt: '/',
     nav: '主页',
     title: '{{BRAND_ZH}} — 在 3D 模型表面直接作画',
-    description: '{{BRAND_ZH}} 是一款 iPad 上的 3D 涂鸦应用，支持 Apple Pencil，在立体模型表面直接上色。',
+    description: '{{BRAND_ZH}} 是一款在 iPad 和 iPhone 上给 3D 模型上色的应用，支持 Apple Pencil，用手指也能涂。',
     body: `
 <p class="eyebrow">iPad · Apple Pencil</p>
 <h1>在 3D 模型的表面<br>直接作画。</h1>
@@ -220,19 +214,19 @@ export const pages = [
 <p class="lead">{{BRAND_ZH}} 在设备本地完成创作。本页说明应用会处理哪些信息、不会处理哪些，以及你有哪些选择。</p>
 
 <h2>一、保存在你设备上的信息</h2>
-<p>你的作品、绘制过程、导入的模型和应用设置都保存在这台 iPad 上。使用 {{BRAND_ZH}} 不需要注册账号。</p>
+<p>你的作品、绘制过程、导入的模型和应用设置都保存在你的设备上。使用 {{BRAND_ZH}} 不需要注册账号。</p>
 
 <h2>二、我们不收集的信息</h2>
-<p>使用应用不需要提供姓名、邮箱、手机号、通讯录、相册或精确位置。<span class="todo">待补：如后续加入账号、云同步、崩溃统计，须在此列明并同步更新</span></p>
+<p>使用应用不需要提供姓名、邮箱、手机号、通讯录、相册或精确位置。当前版本不含账号系统、云同步或崩溃统计。</p>
 
 <h2>三、购买</h2>
-<p>订阅与一次性内购由 Apple 处理。我们收到的是不含你支付信息的销售与结算报表。Apple 对购买数据的处理见 Apple 隐私政策。</p>
+<p>当前版本免费使用，不含订阅与内购。若后续版本引入付费功能，我们会在上线前更新本条。</p>
 
 <h2>四、广告</h2>
-<p>可选的激励视频广告由第三方广告平台提供。<span class="todo">待补：广告平台名称与 SDK 清单</span> 为完成投放与效果统计，这些平台可能获取设备标识符、IP 地址、粗略地区与广告交互事件。在 iOS 上，任何跨应用追踪都需要先经过「应用跟踪透明度」授权；你拒绝后，广告仍会展示，但不使用该标识符。</p>
+<p>当前版本不含广告，也不使用设备标识符进行跨应用追踪。</p>
 
 <h2>五、儿童隐私</h2>
-<p>{{BRAND_ZH}} 不面向儿童。我们不会在明知的情况下收集未满 14 周岁儿童的个人信息。若我们的服务可能被更低龄用户接触，我们将默认采用最高隐私设置，且不投放个性化广告。<span class="todo">待补：英国 Children's Code 与儿童数据保护影响评估结论</span></p>
+<p>{{BRAND_ZH}} 不面向儿童。我们不会在明知的情况下收集未满 14 周岁儿童的个人信息。</p>
 
 <h2>六、你的权利</h2>
 <p>依据《个人信息保护法》《网络安全法》以及你所在地的法律（GDPR、UK GDPR、CCPA/CPRA 等），你可能有权查阅、更正、删除、限制处理、可携带你的个人信息，或反对特定处理。由于作品只存在本地，删除应用即删除作品。其他请求请写信至 <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>。</p>
@@ -266,23 +260,17 @@ export const pages = [
 <h2>二、你的作品</h2>
 <p>你用 {{BRAND_ZH}} 创作的作品，权利归你。我们不主张对你作品的所有权，也不会将其用于自身用途。你需自行确保作品不侵犯他人权利。</p>
 
-<h2>三、订阅与内购</h2>
-<ul>
-  <li>自动续订订阅在确认购买时从你的 Apple ID 扣款，并在每个周期结束前 24 小时内自动续订，除非你在此之前取消。</li>
-  <li>购买前，应用内会显示订阅名称、时长与价格；价格已包含 Apple 计算的适用税费。</li>
-  <li>你可以在 App Store 账号设置中管理或取消订阅。取消后不再续订，当期费用不退。</li>
-  <li>付款、退款与账单争议由 Apple 依 App Store 服务条款处理，我们无法直接退款。</li>
-  <li>一次性内购绑定你的 Apple ID，可在应用内恢复购买。</li>
-</ul>
+<h2>三、购买</h2>
+<p>当前版本免费使用，不含订阅与内购。若后续版本引入付费功能，我们会在购买前明确告知相关条款。</p>
 
 <h2>四、广告</h2>
-<p>部分内容可通过观看激励视频解锁。广告是可选的，不看广告仍可使用应用，但受免费额度限制。</p>
+<p>当前版本不含广告。</p>
 
 <h2>五、使用规范</h2>
 <p>不得使用 {{BRAND_ZH}} 创作、存储或分享违法、侵权、仇恨或涉及对未成年人性剥削的内容，不得干扰应用的正常运行或安全机制。</p>
 
 <h2>六、知识产权</h2>
-<p>{{BRAND_ZH}}、内置模型、官方涂装、界面与商标归我们或我们的许可方所有。第三方组件依其各自许可使用。<span class="todo">待补：第三方许可清单页 /zh/licenses/</span></p>
+<p>{{BRAND_ZH}}、内置模型、官方涂装、界面与商标归我们或我们的许可方所有。第三方组件依其各自许可使用。</p>
 
 <h2>七、服务变更</h2>
 <p>我们可能增加、调整或下线功能，并更新本条款。若变更实质影响你的权利，我们会在应用内或本页提前公告。变更后继续使用视为接受。</p>
@@ -291,7 +279,7 @@ export const pages = [
 <p>应用按「现状」提供。在法律允许的范围内，我们不对间接损失或后果性损失负责，也不对因设备故障、误删或系统升级导致的作品丢失负责。本条款不限制你依强制性消费者保护法享有的权利。</p>
 
 <h2>九、适用法律</h2>
-<p>本条款适用中华人民共和国法律，争议由我们营业所在地有管辖权的人民法院管辖。<span class="todo">待补：出海地区的强制消费者保护条款需法务确认</span></p>
+<p>本条款适用中华人民共和国法律，争议由我们营业所在地有管辖权的人民法院管辖。本条款不限制你依适用法律享有的强制性消费者权利。</p>
 
 <h2>十、联系方式</h2>
 <p>{{LEGAL_NAME_ZH}}（{{ENTITY_NOTE_ZH}}）<br><a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></p>
