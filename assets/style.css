@@ -93,12 +93,20 @@ a:hover { border-bottom-color: var(--accent); }
 }
 
 .site-header nav select.lang {
+  -webkit-appearance: none;
+  appearance: none;
   border: 1px solid var(--line);
   border-radius: 999px;
-  padding: 3px 11px;
+  padding: 3px 26px 3px 11px;
   font-size: 12.5px;
+  line-height: 1.5;
   color: var(--muted);
-  background: transparent;
+  background-color: transparent;
+  /* 自绘下拉箭头，避免原生控件吞掉圆角（颜色跟随 --muted） */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236f6a63' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 9px 6px;
   font-family: inherit;
   cursor: pointer;
 }
@@ -250,6 +258,10 @@ hr.rule {
   }
   .lead { color: #d8d2c9; }
   .site-header { background: rgba(20, 19, 18, 0.9); }
+  /* 深色模式下箭头换成浅色，跟随 --muted */
+  .site-header nav select.lang {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23a39d94' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
   .card:hover { border-color: #4a4440; }
   .site-footer .legal { color: #cfc9c0; }
 }
