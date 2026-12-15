@@ -306,6 +306,157 @@ export const pages = [
 <p>功能建议与问题反馈也发同一个邮箱。</p>
 `,
   },
+  /* ------------------------------- ZH-HANT ------------------------------- */
+  {
+    id: 'home',
+    lang: 'zh-Hant',
+    path: '/zh-Hant/',
+    alt: '/',
+    nav: '首頁',
+    title: '{{BRAND_ZH_HANT}} — 在 3D 模型表面直接創作',
+    description: '{{BRAND_ZH_HANT}} 是一款在 iPad 與 iPhone 上為 3D 模型上色的應用程式，支援 Apple Pencil，也可以用手指塗色。',
+    body: `
+<p class="eyebrow">iPad · Apple Pencil</p>
+<h1>在 3D 模型的表面<br>直接創作。</h1>
+<p class="lead">{{BRAND_ZH_HANT}} 把空白的模型變成你自己的作品。轉一轉、拿起筆，顏色直接落在模型表面——不用製作貼圖，也不用開電腦。</p>
+
+<div class="cards">
+  <a class="card" href="/zh-Hant/privacy/">
+    <span class="card-kicker">合規</span>
+    <span class="card-title">隱私權政策</span>
+    <span class="card-text">應用程式存了什麼、不收集什麼、怎麼聯絡我們。</span>
+  </a>
+  <a class="card" href="/zh-Hant/terms/">
+    <span class="card-kicker">合規</span>
+    <span class="card-title">服務條款</span>
+    <span class="card-text">訂閱與內購規則、你的作品歸屬、使用規範。</span>
+  </a>
+  <a class="card" href="/zh-Hant/support/">
+    <span class="card-kicker">說明</span>
+    <span class="card-title">支援與聯絡</span>
+    <span class="card-text">恢復購買、取消訂閱，或直接問我們。</span>
+  </a>
+</div>
+
+<h2>目前狀態</h2>
+<p>{{BRAND_ZH_HANT}} 開發中。本站是應用程式「合規頁與支援頁」的固定網址，產品頁會隨上線進度補齊。</p>
+
+<h2>聯絡我們</h2>
+<p>關於應用程式或本站的任何問題：<a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>。</p>
+`,
+  },
+  {
+    id: 'privacy',
+    lang: 'zh-Hant',
+    path: '/zh-Hant/privacy/',
+    alt: '/privacy/',
+    nav: '隱私權政策',
+    title: '隱私權政策 — {{BRAND_ZH_HANT}}',
+    description: '{{BRAND_ZH_HANT}} 如何收集與處理你的資訊。',
+    body: `
+<h1>隱私權政策</h1>
+<p class="meta">生效日期 {{EFFECTIVE_DATE}} · 最後更新 {{UPDATED_DATE}}</p>
+<p class="lead">{{BRAND_ZH_HANT}} 在裝置本地完成創作。本頁說明應用程式會處理哪些資訊、不會處理哪些，以及你有哪些選擇。</p>
+
+<h2>一、儲存在你裝置上的資訊</h2>
+<p>你的作品、繪製過程、匯入的模型與應用程式設定都儲存在你的裝置上。使用 {{BRAND_ZH_HANT}} 不需要註冊帳號。</p>
+
+<h2>二、我們不收集的資訊</h2>
+<p>使用應用程式不需要提供姓名、電子郵件、電話號碼、通訊錄、相簿或精確位置。目前版本不含帳號系統、雲端同步或崩潰統計。</p>
+
+<h2>三、購買</h2>
+<p>目前版本免費使用，不含訂閱與內購。若日後版本引入付費功能，我們會在上線前更新本條。</p>
+
+<h2>四、廣告</h2>
+<p>目前版本不含廣告，也不使用裝置識別碼進行跨應用程式追蹤。</p>
+
+<h2>五、兒童隱私</h2>
+<p>{{BRAND_ZH_HANT}} 不面向兒童。我們不會在明知的情況下收集未滿 13 歲兒童的個人資料（依當地法律規定為 16 歲者，則為 16 歲）。</p>
+
+<h2>六、你的權利</h2>
+<p>依據適用法律（包括但不限於個人資料保護法、GDPR、UK GDPR、CCPA/CPRA 等），你可能有的權利包括查閱、更正、刪除、限制處理、攜帶你的個人資料，或反對特定處理。由於作品只存在你的裝置上，移除應用程式即移除作品。其他請求請寫信至 <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>。</p>
+
+<h2>七、保存期限與安全</h2>
+<p>我們僅在實現上述目的所必需的期間內保存個人資料，或依法律要求保存。傳輸至服務商的資料使用 HTTPS 加密。</p>
+
+<h2>八、政策變更</h2>
+<p>政策更新時，我們會修改本頁頂部的日期。重大變更會在生效前透過應用程式內或本頁公告。</p>
+
+<h2>九、聯絡方式</h2>
+<p>{{LEGAL_NAME_ZH}}（{{ENTITY_NOTE_ZH_HANT}}）<br><a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></p>
+`,
+  },
+  {
+    id: 'terms',
+    lang: 'zh-Hant',
+    path: '/zh-Hant/terms/',
+    alt: '/terms/',
+    nav: '服務條款',
+    title: '服務條款 — {{BRAND_ZH_HANT}}',
+    description: '使用 {{BRAND_ZH_HANT}} 時適用的條款。',
+    body: `
+<h1>服務條款</h1>
+<p class="meta">生效日期 {{EFFECTIVE_DATE}} · 最後更新 {{UPDATED_DATE}}</p>
+<p class="lead">本條款適用於你下載與使用 {{BRAND_ZH_HANT}}。開始使用即表示你同意本條款；如不同意，請停止使用。</p>
+
+<h2>一、使用授權</h2>
+<p>我們授予你一項個人的、不可轉讓、非專屬的授權，允許你在自己擁有或控制的 Apple 裝置上使用 {{BRAND_ZH_HANT}}，具體以 App Store 服務條款為準。你不得轉售、再分發、反向工程應用程式，或擷取應用程式內建的 3D 模型、官方塗裝及其他素材。</p>
+
+<h2>二、你的作品</h2>
+<p>你用 {{BRAND_ZH_HANT}} 創作的作品，權利歸你。我們不主張對你作品的所有權，也不會將其用於自身用途。你需自行確保作品不侵犯他人權利。</p>
+
+<h2>三、購買</h2>
+<p>目前版本免費使用，不含訂閱與內購。若日後版本引入付費功能，我們會在購買前明確告知相關條款。</p>
+
+<h2>四、廣告</h2>
+<p>目前版本不含廣告。</p>
+
+<h2>五、使用規範</h2>
+<p>不得使用 {{BRAND_ZH_HANT}} 創作、儲存或分享違法、侵權、仇恨或涉及對未成年人性剝削的內容，也不得干擾應用程式的正常運作或安全機制。</p>
+
+<h2>六、智慧財產權</h2>
+<p>{{BRAND_ZH_HANT}}、內建模型、官方塗裝、介面與商標歸我們或我們的授權方所有。第三方元件依其各自授權使用。</p>
+
+<h2>七、服務變更</h2>
+<p>我們可能增加、調整或下線功能，並更新本條款。若變更實質影響你的權利，我們會在應用程式內或本頁提前公告。變更後繼續使用視為接受。</p>
+
+<h2>八、免責與責任限制</h2>
+<p>應用程式依「現況」提供。在法律允許的範圍內，我們不對間接或後果性損失負責，也不對因裝置故障、誤刪或系統升級導致的作品遺失負責。本條款不限制你依強制性消費者保護法享有的權利。</p>
+
+<h2>九、適用法律</h2>
+<p>本條款適用中華人民共和國法律，爭議由我們營業所在地有管轄權的人民法院管轄。本條款不限制你依適用法律享有的強制性消費者權利。</p>
+
+<h2>十、聯絡方式</h2>
+<p>{{LEGAL_NAME_ZH}}（{{ENTITY_NOTE_ZH_HANT}}）<br><a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></p>
+`,
+  },
+  {
+    id: 'support',
+    lang: 'zh-Hant',
+    path: '/zh-Hant/support/',
+    alt: '/support/',
+    nav: '支援與聯絡',
+    title: '支援與聯絡 — {{BRAND_ZH_HANT}}',
+    description: '取得 {{BRAND_ZH_HANT}} 的說明。',
+    body: `
+<h1>支援與聯絡</h1>
+<p class="lead">遇到問題，或想回饋建議？寫信給我們，通常兩個工作天內回覆。</p>
+
+<p class="contact-block"><a href="mailto:{{CONTACT_EMAIL}}?subject={{BRAND_ZH_HANT}}%20%E6%94%AF%E6%8F%B4">{{CONTACT_EMAIL}}</a></p>
+<p class="meta">如果能附上裝置型號、系統版本與應用程式版本號，會更快定位。</p>
+
+<h2>常見問題</h2>
+
+<h3>我的作品存在哪裡？</h3>
+<p>存在你的裝置上。移除應用程式會一併移除，解除安裝前請留意。</p>
+
+<h3>如何申請刪除我的資料？</h3>
+<p>寫信至 <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>，標題註明「資料請求」。由於作品保存在本機，移除應用程式即已刪除。</p>
+
+<h2>其他</h2>
+<p>功能建議與問題回報也寄到同一個信箱。</p>
+`,
+  },
 ];
 
 export const notFound = {
@@ -316,5 +467,9 @@ export const notFound = {
   zh: {
     title: '页面不存在 — {{BRAND_ZH}}',
     body: `<h1>页面不存在</h1><p class="lead">这个地址没有内容，回<a href="/zh/">主页</a>看看。</p>`,
+  },
+  'zh-Hant': {
+    title: '頁面不存在 — {{BRAND_ZH_HANT}}',
+    body: `<h1>頁面不存在</h1><p class="lead">這個地址沒有內容，回<a href="/zh-Hant/">首頁</a>看看。</p>`,
   },
 };

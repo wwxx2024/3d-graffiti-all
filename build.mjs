@@ -12,10 +12,12 @@ const config = JSON.parse(await readFile(path.join(root, 'site.config.json'), 'u
 const tokens = {
   '{{BRAND}}': config.brand,
   '{{BRAND_ZH}}': config.brandZh,
+  '{{BRAND_ZH_HANT}}': config.brandZhHant,
   '{{LEGAL_NAME_EN}}': config.legalNameEn,
   '{{LEGAL_NAME_ZH}}': config.legalNameZh,
   '{{ENTITY_NOTE_EN}}': config.entityNoteEn,
   '{{ENTITY_NOTE_ZH}}': config.entityNoteZh,
+  '{{ENTITY_NOTE_ZH_HANT}}': config.entityNoteZhHant,
   '{{ORIGIN}}': config.origin,
   '{{CONTACT_EMAIL}}': config.contactEmail,
   '{{EFFECTIVE_DATE}}': config.effectiveDate,
@@ -41,7 +43,19 @@ const ui = {
     footerNote: '本页用于 App Store 上架信息与应用内链接。',
     navLabel: '主导航',
   },
+  'zh-Hant': {
+    home: '/zh-Hant/',
+    langLabel: 'EN',
+    draft: '佔位版本 — 供開發期與審核使用，正式法務文本將在上線前替換。',
+    footerNote: '本頁用於 App Store 上架資訊與應用程式內連結。',
+    navLabel: '主導覽',
+  },
 };
+
+// 页面语言 → html lang / hreflang 标签；从 alt 路径反推「切换目标语言」。
+const htmlLang = { en: 'en', zh: 'zh-Hans', 'zh-Hant': 'zh-Hant' };
+const altLang = (p) =>
+  p.startsWith('/zh-Hant/') ? 'zh-Hant' : p.startsWith('/zh/') ? 'zh-Hans' : 'en';
 
 // 首版只发布中英法律页面 + 支持页（ASC 技术支持网址必须是可访问的网页），主页不部署（legalOnly=true 时）
 const legalOnly = config.legalOnly === true;
@@ -62,15 +76,17 @@ function layout({ lang, title, description, path: pagePath, alt, body }) {
   const canonical = config.origin.replace(/\/$/, '') + pagePath;
   const draft = config.draft ? `<div class="draft" role="note">${t.draft}</div>` : '';
 
+  const altTargetLang = altLang(alt || '/');
+
   return `<!doctype html>
-<html lang="${lang === 'zh' ? 'zh-Hans' : 'en'}">
+<html lang="${htmlLang[lang] || 'en'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${fill(title)}</title>
 <meta name="description" content="${fill(description)}">
 <link rel="canonical" href="${canonical}">
-<link rel="alternate" hreflang="${lang === 'zh' ? 'en' : 'zh-Hans'}" href="${config.origin.replace(/\/$/, '') + (alt || '/')}">
+<link rel="alternate" hreflang="${altTargetLang}" href="${config.origin.replace(/\/$/, '') + (alt || '/')}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${fill(title)}">
 <meta property="og:description" content="${fill(description)}">
@@ -86,7 +102,7 @@ function layout({ lang, title, description, path: pagePath, alt, body }) {
     ${legalOnly ? `<span class="brand">${config.brand}</span>` : `<a class="brand" href="${t.home}">${config.brand}</a>`}
     <nav aria-label="${t.navLabel}">
         ${nav}
-        <a class="lang" href="${alt || '/'}" hreflang="${lang === 'zh' ? 'en' : 'zh-Hans'}">${t.langLabel}</a>
+        <a class="lang" href="${alt || '/'}" hreflang="${altTargetLang}">${t.langLabel}</a>
     </nav>
   </div>
   ${draft}
