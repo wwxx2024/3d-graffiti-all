@@ -1,20 +1,20 @@
-# 官网 / 合规页（临时占位版）
+# 官网 / 合规页
 
-App Store 需要的**隐私政策、服务条款、支持页**，加一个主页。当前是占位内容，地址与结构已经按正式版定好，以后只换正文、不换链接。
+App Store 需要的**隐私政策、服务条款、支持页**，加一个主页。中英两版正文已写好并按正式版部署（2026-12-07 起线上为完整文本）；其余语言暂不提供，App 内 fallback 到英文页。地址与结构已定，只换正文、不换链接。
 
 ## 〇、当前这套配置（已定，不要再改）
 
 | 项 | 值 |
 |---|---|
-| 产品代号 | `3D Graffiti - All` |
-| 正式域名 | `https://3dgraffiti-all.all-appp.com` |
-| 二级域名（阿里云主机记录） | `3dgraffiti-all` |
+| 产品代号 | `3D Graffiti - All`（品牌名 ColorRabbit / 涂色兔） |
+| 正式域名 | `https://colorrabbit.all-appp.com`（2026-12-07 起；旧 `3dgraffiti-all.all-appp.com` 仍可访问） |
+| 二级域名（阿里云主机记录） | `colorrabbit` |
 | 主域 | `all-appp.com`（域名在阿里云，DNS 也在阿里云 `dns1/dns2.hichina.com`） |
 | GitHub 仓库 | `wwxx2024/3d-graffiti-all` |
-| Cloudflare Pages 项目名 | `3d-graffiti-all` → 部署后域名 `3d-graffiti-all.pages.dev` |
-| 阿里云 CNAME 记录值 | `3d-graffiti-all.pages.dev` |
+| Cloudflare Pages 项目名 | `3d-graffiti-all` → 部署后域名 `3d-graffiti-all.pages.dev`（项目名未随品牌改，无需改） |
+| 阿里云 CNAME 记录值 | `3d-graffiti-all.pages.dev`（自定义域名 colorrabbit 绑在该 Pages 项目上） |
 | 主体 | 肥球&胖虎工作室（个人开发者，Apple 个人账号） |
-| 邮箱 | `all-appp_games@hotmail.com`（建议以后换成 `support@all-appp.com`） |
+| 邮箱 | `support@all-appp.com`（已换；源码 `site.config.json` 为准） |
 
 ## 一、页面清单
 
@@ -59,7 +59,7 @@ python3 -m http.server 4173 --directory dist   # 本地预览 http://127.0.0.1:4
 | Root directory | （留空） |
 
 4. **Save and Deploy**。等 1 分钟左右，用 `https://3d-graffiti-all.pages.dev` 验证四页能打开
-5. **Custom domains → Set up a custom domain** → 填 `3dgraffiti-all.all-appp.com` → 它会提示你需要一条 CNAME
+5. **Custom domains → Set up a custom domain** → 填 `colorrabbit.all-appp.com` → 它会提示你需要一条 CNAME
 6. 回阿里云加那条记录（见下），然后再回来点验证，证书自动签发
 
 **阿里云要加的那条记录**（云解析 DNS → all-appp.com → 解析设置 → 添加记录）：
@@ -67,12 +67,12 @@ python3 -m http.server 4173 --directory dist   # 本地预览 http://127.0.0.1:4
 | 字段 | 值 |
 |---|---|
 | 记录类型 | `CNAME` |
-| 主机记录 | `3dgraffiti-all` |
+| 主机记录 | `colorrabbit` |
 | 解析线路 | `默认` |
 | 记录值 | `3d-graffiti-all.pages.dev` |
 | TTL | `10 分钟` |
 
-> 只加这一条，`@` 和 `www` 的现有记录（现在是 Vercel）一律不动。
+> 只加这一条，`@` 和 `www` 的现有记录（现在是 Vercel）一律不动。旧的 `3dgraffiti-all` 记录保留也可访问。
 
 > `_headers` 会被 Pages 自动识别（安全响应头 + 静态资源长缓存），不用额外配置。
 >
@@ -84,20 +84,21 @@ python3 -m http.server 4173 --directory dist   # 本地预览 http://127.0.0.1:4
 
 | 字段 | 填什么 |
 |---|---|
-| App 隐私 → 隐私政策 URL | `https://3dgraffiti-all.all-appp.com/privacy/` |
-| 支持 URL | `https://3dgraffiti-all.all-appp.com/support/` |
-| 营销 URL（可选） | `https://3dgraffiti-all.all-appp.com/` |
+| App 隐私 → 隐私政策 URL | `https://colorrabbit.all-appp.com/privacy/` |
+| 支持 URL | `https://colorrabbit.all-appp.com/support/` |
+| 营销 URL（可选） | `https://colorrabbit.all-appp.com/` |
 | App 描述 | 末尾加一行 Terms of Use 链接（可直接用 Apple 标准 EULA：`https://www.apple.com/legal/internet-services/itunes/dev/stdeula/`，也可以指向 `/terms/`） |
 | App 内订阅页 | 订阅名称、时长、价格 + 隐私政策 + 服务条款，两个链接都要有 |
 
 ## 五、上线前必须做完的事
 
-- [ ] `site.config.json` 里 `draft` 改成 `false`（去掉顶部黄色占位条）
-- [ ] `node build.mjs` 会打印还有几处「待补」，全部替换（广告平台、SDK 清单、儿童合规结论、第三方许可、适用法律）
-- [ ] `origin` 已设为 `https://3dgraffiti-all.all-appp.com`；换域名时再改，`contactEmail` 换成真实可用邮箱（现在是 hotmail 个人邮箱，建议改 `support@域名`）
-- [ ] `effectiveDate` / `lastUpdated` 换成正式日期
-- [ ] 法务过一遍中英文两版（两版内容要一致）
-- [ ] 定名后替换 `brand` / `brandZh`，重跑构建
+- [x] `site.config.json` 里 `draft` 已是 `false`（无顶部黄色占位条）
+- [x] 中英两版正文已写完（`content.mjs` 无「待补」，线上 2026-12-07 起已是完整文本）
+- [x] `origin = https://colorrabbit.all-appp.com`、`contactEmail = support@all-appp.com`
+- [x] `brand = ColorRabbit` / `brandZh = 涂色兔` 已定名
+- [x] `effectiveDate` / `lastUpdated` 已设为 `2026-11-15`
+- [ ] 法务过一遍中英文两版（两版内容要一致）——**待法务确认**
+- [ ] 若引入广告/账号/云同步，回来更新隐私条款对应段落（当前版本按「无广告无内购无账号」写）
 
 ## 六、备案（并行推进，和本站不冲突）
 
