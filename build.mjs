@@ -30,7 +30,6 @@ const ui = {
   en: {
     brandLink: `/${''}`,
     home: '/',
-    langLabel: '中文',
     draft:
       'Draft — placeholder text for development builds. The final legal text will replace this before release.',
     footerNote: 'This page is provided for App Store listing and in-app links.',
@@ -38,14 +37,12 @@ const ui = {
   },
   zh: {
     home: '/zh/',
-    langLabel: 'EN',
     draft: '占位版本 — 供开发期与审核使用，正式法务文本将在上线前替换。',
     footerNote: '本页用于 App Store 上架信息与应用内链接。',
     navLabel: '主导航',
   },
   'zh-Hant': {
     home: '/zh-Hant/',
-    langLabel: 'EN',
     draft: '佔位版本 — 供開發期與審核使用，正式法務文本將在上線前替換。',
     footerNote: '本頁用於 App Store 上架資訊與應用程式內連結。',
     navLabel: '主導覽',
@@ -57,6 +54,23 @@ const htmlLang = { en: 'en', zh: 'zh-Hans', 'zh-Hant': 'zh-Hant' };
 const altLang = (p) =>
   p.startsWith('/zh-Hant/') ? 'zh-Hant' : p.startsWith('/zh/') ? 'zh-Hans' : 'en';
 
+// 语言下拉：三语各自跳到「同一页面」的对应版本。
+// 同 id 找不到（如 404 页）时降级到该语言首页。
+const LANG_OPTIONS = [
+  { code: 'en', label: 'English' },
+  { code: 'zh', label: '简体中文' },
+  { code: 'zh-Hant', label: '繁體中文' },
+];
+const langHome = { en: '/', zh: '/zh/', 'zh-Hant': '/zh-Hant/' };
+function langSelectHtml(id, current) {
+  const options = LANG_OPTIONS.map(({ code, label }) => {
+    const page = pages.find((p) => p.id === id && p.lang === code);
+    const href = page ? page.path : langHome[code];
+    return `<option value="${href}"${code === current ? ' selected' : ''}>${label}</option>`;
+  }).join('\n        ');
+  return `<select class="lang" aria-label="Language" onchange="location.href=this.value">\n        ${options}\n      </select>`;
+}
+
 // 首版只发布中英法律页面 + 支持页（ASC 技术支持网址必须是可访问的网页），主页不部署（legalOnly=true 时）
 const legalOnly = config.legalOnly === true;
 const builtPages = legalOnly
@@ -65,7 +79,7 @@ const builtPages = legalOnly
 
 const navItems = (lang) => builtPages.filter((p) => p.lang === lang).map((p) => ({ ...p }));
 
-function layout({ lang, title, description, path: pagePath, alt, body }) {
+function layout({ id, lang, title, description, path: pagePath, alt, body }) {
   const t = ui[lang];
   const nav = navItems(lang)
     .map(
@@ -102,7 +116,7 @@ function layout({ lang, title, description, path: pagePath, alt, body }) {
     ${legalOnly ? `<span class="brand">${config.brand}</span>` : `<a class="brand" href="${t.home}">${config.brand}</a>`}
     <nav aria-label="${t.navLabel}">
         ${nav}
-        <a class="lang" href="${alt || '/'}" hreflang="${altTargetLang}">${t.langLabel}</a>
+        ${langSelectHtml(id, lang)}
     </nav>
   </div>
   ${draft}
