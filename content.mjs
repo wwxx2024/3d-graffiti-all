@@ -62,7 +62,7 @@ export const pages = [
 <p>We do not ask for your name, email address, phone number, contacts, photos or precise location in order to use the app. The current version has no account system, cloud sync or crash reporting.</p>
 
 <h2>3. Purchases</h2>
-<p>The current version is free to use and contains no subscriptions or in-app purchases. If paid features are introduced in a future version, this section will be updated before they become available.</p>
+<p>{{BRAND}} offers optional auto-renewable subscriptions (monthly and annual) and a lifetime purchase. Payment is charged to your Apple Account or Google Play account at confirmation of purchase. Subscriptions renew automatically unless canceled at least 24 hours before the end of the current period. You can manage or cancel in your store account settings. "Restore Purchases" in the app recovers purchases made with the same store account. We use an anonymous app user ID and RevenueCat to manage purchase status; RevenueCat processes purchase identifiers and transaction records on our behalf. We never receive your payment card details.</p>
 
 <h2>4. Advertising</h2>
 <p>The current version contains no advertising. We do not include advertising SDKs and we do not use device identifiers for cross-app tracking.</p>
@@ -103,7 +103,7 @@ export const pages = [
 <p>You keep all rights to the artwork you make with {{BRAND}}. We do not claim ownership of your paintings and we do not use them for our own purposes. You are responsible for making sure your work does not infringe anyone else's rights.</p>
 
 <h2>3. Purchases</h2>
-<p>The current version is free to use and contains no subscriptions or in-app purchases. If paid features are introduced in a future version, their terms will be presented before purchase.</p>
+<p>{{BRAND}} offers optional auto-renewable subscriptions (monthly and annual) and a lifetime purchase. Payment is charged to your Apple Account or Google Play account at confirmation of purchase. Subscriptions renew automatically unless canceled at least 24 hours before the end of the current period, and you can manage or cancel in your store account settings. "Restore Purchases" in the app recovers purchases made with the same store account. To request a refund, contact Apple Support for purchases made through the App Store, or Google Play Support for purchases made through Google Play; refunds are handled entirely by the store and are not issued by us directly.</p>
 
 <h2>4. Advertising</h2>
 <p>The current version contains no advertising.</p>
@@ -143,6 +143,12 @@ export const pages = [
 <p class="meta">If you can, include your device model, iOS version, and the app version.</p>
 
 <h2>Common questions</h2>
+
+<h3>How do I restore a purchase?</h3>
+<p>Open {{BRAND}} and tap "Restore Purchases" on the membership screen. It recovers purchases made with the same Apple Account or Google Play account. If nothing is restored, check that you are signed in to the same store account you used to buy.</p>
+
+<h3>How do I cancel a subscription?</h3>
+<p>Subscriptions are managed by the store, not by us. On iPhone/iPad: open Settings → your Apple Account → Subscriptions, choose {{BRAND}}, then cancel. On Android: open Google Play → Payments &amp; subscriptions → Subscriptions, choose {{BRAND}}, then cancel. Your access continues until the end of the current period.</p>
 
 <h3>Where are my paintings stored?</h3>
 <p>On your device. Removing the app removes them too, so please keep that in mind before uninstalling.</p>
@@ -214,7 +220,7 @@ export const pages = [
 <p>使用应用不需要提供姓名、邮箱、手机号、通讯录、相册或精确位置。当前版本不含账号系统、云同步或崩溃统计。</p>
 
 <h2>三、购买</h2>
-<p>当前版本免费使用，不含订阅与内购。若后续版本引入付费功能，我们会在上线前更新本条。</p>
+<p>{{BRAND_ZH}}提供可选的月度 / 年度自动续订订阅和终身买断。购买确认后由 Apple 账户或 Google Play 账户扣款；订阅会在当前周期结束前 24 小时未取消时自动续订。你可以在商店账户设置中管理或取消订阅，应用内「恢复购买」可找回同一商店账户下的购买。我们使用匿名 App User ID 和 RevenueCat 管理购买状态；购买标识与交易记录由 RevenueCat 代我们处理，我们不会收到你的支付卡信息。</p>
 
 <h2>四、广告</h2>
 <p>当前版本不含广告，也不使用设备标识符进行跨应用追踪。</p>
@@ -255,7 +261,7 @@ export const pages = [
 <p>你用 {{BRAND_ZH}} 创作的作品，权利归你。我们不主张对你作品的所有权，也不会将其用于自身用途。你需自行确保作品不侵犯他人权利。</p>
 
 <h2>三、购买</h2>
-<p>当前版本免费使用，不含订阅与内购。若后续版本引入付费功能，我们会在购买前明确告知相关条款。</p>
+<p>{{BRAND_ZH}}提供可选的月度 / 年度自动续订订阅和终身买断。购买确认后由 Apple 账户或 Google Play 账户扣款；订阅会在当前周期结束前 24 小时未取消时自动续订，你可以在商店账户设置中管理或取消订阅。应用内「恢复购买」可找回同一商店账户下的购买。如需退款，通过 App Store 购买的请联系 Apple 支持，通过 Google Play 购买的请联系 Google Play 支持；退款由商店处理，我们不直接退款。</p>
 
 <h2>四、广告</h2>
 <p>当前版本不含广告。</p>
@@ -295,6 +301,12 @@ export const pages = [
 <p class="meta">如果能附上设备型号、系统版本和应用版本号，会更快定位。</p>
 
 <h2>常见问题</h2>
+
+<h3>如何恢复购买？</h3>
+<p>打开 {{BRAND_ZH}}，在会员页点「恢复购买」。它会找回同一 Apple 账户或 Google Play 账户下的购买。若没有恢复，请确认登录的是购买时使用的商店账户。</p>
+
+<h3>如何取消订阅？</h3>
+<p>订阅由商店管理，不由我们管理。iPhone / iPad：打开「设置」→ 顶部 Apple 账户 →「订阅」→ 选择 {{BRAND_ZH}} → 取消。Android：打开 Google Play →「付款和订阅」→「订阅」→ 选择 {{BRAND_ZH}} → 取消。取消后权益可用到当前周期结束。</p>
 
 <h3>我的作品存在哪里？</h3>
 <p>存在你的设备上。删除应用会一并删除，卸载前请留意。</p>
@@ -365,7 +377,7 @@ export const pages = [
 <p>使用應用程式不需要提供姓名、電子郵件、電話號碼、通訊錄、相簿或精確位置。目前版本不含帳號系統、雲端同步或崩潰統計。</p>
 
 <h2>三、購買</h2>
-<p>目前版本免費使用，不含訂閱與內購。若日後版本引入付費功能，我們會在上線前更新本條。</p>
+<p>{{BRAND_ZH_HANT}}提供可選的月度 / 年度自動續訂訂閱和終身買斷。購買確認後由 Apple 帳號或 Google Play 帳號扣款；訂閱會在當前期間結束前 24 小時未取消時自動續訂。你可以在商店帳號設定中管理或取消訂閱，應用程式內「恢復購買」可找回同一商店帳號下的購買。我們使用匿名 App User ID 和 RevenueCat 管理購買狀態；購買識別與交易紀錄由 RevenueCat 代我們處理，我們不會收到你的支付卡資訊。</p>
 
 <h2>四、廣告</h2>
 <p>目前版本不含廣告，也不使用裝置識別碼進行跨應用程式追蹤。</p>
@@ -406,7 +418,7 @@ export const pages = [
 <p>你用 {{BRAND_ZH_HANT}} 創作的作品，權利歸你。我們不主張對你作品的所有權，也不會將其用於自身用途。你需自行確保作品不侵犯他人權利。</p>
 
 <h2>三、購買</h2>
-<p>目前版本免費使用，不含訂閱與內購。若日後版本引入付費功能，我們會在購買前明確告知相關條款。</p>
+<p>{{BRAND_ZH_HANT}}提供可選的月度 / 年度自動續訂訂閱和終身買斷。購買確認後由 Apple 帳號或 Google Play 帳號扣款；訂閱會在當前期間結束前 24 小時未取消時自動續訂，你可以在商店帳號設定中管理或取消訂閱。應用程式內「恢復購買」可找回同一商店帳號下的購買。如需退款，透過 App Store 購買的請聯絡 Apple 支援，透過 Google Play 購買的請聯絡 Google Play 支援；退款由商店處理，我們不直接退款。</p>
 
 <h2>四、廣告</h2>
 <p>目前版本不含廣告。</p>
@@ -446,6 +458,12 @@ export const pages = [
 <p class="meta">如果能附上裝置型號、系統版本與應用程式版本號，會更快定位。</p>
 
 <h2>常見問題</h2>
+
+<h3>如何恢復購買？</h3>
+<p>開啟 {{BRAND_ZH_HANT}}，在會員頁點「恢復購買」。它會找回同一 Apple 帳號或 Google Play 帳號下的購買。若沒有恢復，請確認登入的是購買時使用的同一商店帳號。</p>
+
+<h3>如何取消訂閱？</h3>
+<p>訂閱由商店管理，而非由我們管理。iPhone/iPad：開啟「設定」→ 你的 Apple 帳號 →「訂閱」，選擇 {{BRAND_ZH_HANT}} 後取消。Android：開啟 Google Play →「付款與訂閱」→「訂閱」，選擇 {{BRAND_ZH_HANT}} 後取消。</p>
 
 <h3>我的作品存在哪裡？</h3>
 <p>存在你的裝置上。移除應用程式會一併移除，解除安裝前請留意。</p>
