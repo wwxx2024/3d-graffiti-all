@@ -190,6 +190,13 @@ await writeFile(
   'utf8'
 );
 
+// AdMob app-ads.txt：应用所有权验证 + 授权卖方声明（2026-12-25 接入 AdMob 激励视频）
+await writeFile(
+  path.join(dist, 'app-ads.txt'),
+  'google.com, pub-9790105553357755, DIRECT, f08c47fec0942fa0\n',
+  'utf8'
+);
+
 await writeFile(
   path.join(dist, '_headers'),
   `/*
