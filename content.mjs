@@ -65,7 +65,7 @@ export const pages = [
 <p>{{BRAND}} offers optional auto-renewable subscriptions (monthly and annual) and a lifetime purchase. Payment is charged to your Apple Account or Google Play account at confirmation of purchase. Subscriptions renew automatically unless canceled at least 24 hours before the end of the current period. You can manage or cancel in your store account settings. "Restore Purchases" in the app recovers purchases made with the same store account. We use an anonymous app user ID and RevenueCat to manage purchase status; RevenueCat processes purchase identifiers and transaction records on our behalf. We never receive your payment card details.</p>
 
 <h2>4. Advertising</h2>
-<p>The current version contains no advertising. We do not include advertising SDKs and we do not use device identifiers for cross-app tracking.</p>
+<p>{{BRAND}} shows reward-based video ads provided by Google AdMob to unlock selected content. Before ads are shown, we request consent through Google's User Messaging Platform (UMP), and on iOS we ask for permission to track you across apps and websites owned by other companies (ATT). If you allow tracking, Google AdMob and its partners may use device identifiers and advertising data to serve and measure personalized ads; if you decline, non-personalized ads may still be shown. You can change your tracking choice at any time in iOS Settings &gt; Privacy &amp; Security &gt; Tracking. PRO subscribers do not see ads.</p>
 
 <h2>5. Children's privacy</h2>
 <p>{{BRAND}} is not directed at children. We do not knowingly collect personal information from children under 13 (under 16 where local law requires).</p>
@@ -106,7 +106,7 @@ export const pages = [
 <p>{{BRAND}} offers optional auto-renewable subscriptions (monthly and annual) and a lifetime purchase. Payment is charged to your Apple Account or Google Play account at confirmation of purchase. Subscriptions renew automatically unless canceled at least 24 hours before the end of the current period, and you can manage or cancel in your store account settings. "Restore Purchases" in the app recovers purchases made with the same store account. To request a refund, contact Apple Support for purchases made through the App Store, or Google Play Support for purchases made through Google Play; refunds are handled entirely by the store and are not issued by us directly.</p>
 
 <h2>4. Advertising</h2>
-<p>The current version contains no advertising.</p>
+<p>{{BRAND}} may show reward-based video ads provided by Google AdMob to unlock selected content. Ads are supplied by third-party advertising services under their own policies. You can choose whether to allow ad tracking through the in-app consent prompt and your device's privacy settings. PRO subscribers do not see ads.</p>
 
 <h2>5. Acceptable use</h2>
 <p>Do not use {{BRAND}} to create, store or share content that is unlawful, infringing, hateful or sexually exploitative of minors, and do not attempt to interfere with the app's operation or security.</p>
@@ -223,7 +223,7 @@ export const pages = [
 <p>{{BRAND_ZH}}提供可选的月度 / 年度自动续订订阅和终身买断。购买确认后由 Apple 账户或 Google Play 账户扣款；订阅会在当前周期结束前 24 小时未取消时自动续订。你可以在商店账户设置中管理或取消订阅，应用内「恢复购买」可找回同一商店账户下的购买。我们使用匿名 App User ID 和 RevenueCat 管理购买状态；购买标识与交易记录由 RevenueCat 代我们处理，我们不会收到你的支付卡信息。</p>
 
 <h2>四、广告</h2>
-<p>当前版本不含广告，也不使用设备标识符进行跨应用追踪。</p>
+<p>{{BRAND_ZH}} 通过 Google AdMob 提供激励视频广告，用于解锁部分「广告档」内容。展示前我们会通过同意弹窗（UMP）征求你的同意；在 iOS 上还会先展示自家说明，再请求「跨 App 追踪」授权（ATT）。若你允许追踪，Google AdMob 及其合作方可能使用设备标识符与广告数据来投放和衡量个性化广告；若你拒绝，仍可能看到非个性化广告。你可以在 iOS「设置 → 隐私与安全性 → 跟踪」中随时更改。会员（PRO）不展示广告。</p>
 
 <h2>五、儿童隐私</h2>
 <p>{{BRAND_ZH}} 不面向儿童。我们不会在明知的情况下收集未满 14 周岁儿童的个人信息。</p>
@@ -264,7 +264,7 @@ export const pages = [
 <p>{{BRAND_ZH}}提供可选的月度 / 年度自动续订订阅和终身买断。购买确认后由 Apple 账户或 Google Play 账户扣款；订阅会在当前周期结束前 24 小时未取消时自动续订，你可以在商店账户设置中管理或取消订阅。应用内「恢复购买」可找回同一商店账户下的购买。如需退款，通过 App Store 购买的请联系 Apple 支持，通过 Google Play 购买的请联系 Google Play 支持；退款由商店处理，我们不直接退款。</p>
 
 <h2>四、广告</h2>
-<p>当前版本不含广告。</p>
+<p>{{BRAND_ZH}} 会通过 Google AdMob 展示激励视频广告，以解锁部分内容。广告由第三方广告服务提供，具体内容由其自行负责；你可以在应用内同意弹窗及设备隐私设置中选择是否允许广告追踪。会员（PRO）不展示广告。</p>
 
 <h2>五、使用规范</h2>
 <p>不得使用 {{BRAND_ZH}} 创作、存储或分享违法、侵权、仇恨或涉及对未成年人性剥削的内容，不得干扰应用的正常运行或安全机制。</p>
@@ -380,7 +380,7 @@ export const pages = [
 <p>{{BRAND_ZH_HANT}}提供可選的月度 / 年度自動續訂訂閱和終身買斷。購買確認後由 Apple 帳號或 Google Play 帳號扣款；訂閱會在當前期間結束前 24 小時未取消時自動續訂。你可以在商店帳號設定中管理或取消訂閱，應用程式內「恢復購買」可找回同一商店帳號下的購買。我們使用匿名 App User ID 和 RevenueCat 管理購買狀態；購買識別與交易紀錄由 RevenueCat 代我們處理，我們不會收到你的支付卡資訊。</p>
 
 <h2>四、廣告</h2>
-<p>目前版本不含廣告，也不使用裝置識別碼進行跨應用程式追蹤。</p>
+<p>{{BRAND_ZH_HANT}} 透過 Google AdMob 提供激勵影片廣告，用於解鎖部分「廣告檔」內容。展示前我們會透過同意彈窗（UMP）徵求你的同意；在 iOS 上還會先展示自家說明，再請求「跨 App 追蹤」授權（ATT）。若你允許追蹤，Google AdMob 及其合作夥伴可能使用裝置識別碼與廣告資料來投放及衡量個人化廣告；若你拒絕，仍可能看到非個人化廣告。你可以在 iOS「設定 → 隱私權與安全性 → 追蹤」中隨時變更。會員（PRO）不展示廣告。</p>
 
 <h2>五、兒童隱私</h2>
 <p>{{BRAND_ZH_HANT}} 不面向兒童。我們不會在明知的情況下收集未滿 13 歲兒童的個人資料（依當地法律規定為 16 歲者，則為 16 歲）。</p>
@@ -421,7 +421,7 @@ export const pages = [
 <p>{{BRAND_ZH_HANT}}提供可選的月度 / 年度自動續訂訂閱和終身買斷。購買確認後由 Apple 帳號或 Google Play 帳號扣款；訂閱會在當前期間結束前 24 小時未取消時自動續訂，你可以在商店帳號設定中管理或取消訂閱。應用程式內「恢復購買」可找回同一商店帳號下的購買。如需退款，透過 App Store 購買的請聯絡 Apple 支援，透過 Google Play 購買的請聯絡 Google Play 支援；退款由商店處理，我們不直接退款。</p>
 
 <h2>四、廣告</h2>
-<p>目前版本不含廣告。</p>
+<p>{{BRAND_ZH_HANT}} 會透過 Google AdMob 展示激勵影片廣告，以解鎖部分內容。廣告由第三方廣告服務提供，具體內容由其自行負責；你可以在應用程式內同意彈窗及裝置隱私設定中選擇是否允許廣告追蹤。會員（PRO）不展示廣告。</p>
 
 <h2>五、使用規範</h2>
 <p>不得使用 {{BRAND_ZH_HANT}} 創作、儲存或分享違法、侵權、仇恨或涉及對未成年人性剝削的內容，也不得干擾應用程式的正常運作或安全機制。</p>
